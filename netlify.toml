@@ -1,0 +1,39 @@
+# Netlify deploy config for TraceCode (Vite + React SPA).
+# Push to GitHub and "Import from Git" on Netlify, or run `netlify deploy --prod`.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback: serve index.html for client-side routes / deep links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Long-cache the hashed build assets (immutable, content-addressed by Vite).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Baseline security headers.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# ---------------------------------------------------------------------------
+# Cross-origin isolation — REQUIRED only for in-browser C/C++ (emception needs
+# SharedArrayBuffer). Disabled by default because it can break the Pyodide
+# (Python) CDN load. Enable ONLY if/when the in-browser C/C++ path is working.
+# ---------------------------------------------------------------------------
+# [[headers]]
+#   for = "/*"
+#   [headers.values]
+#     Cross-Origin-Opener-Policy = "same-origin"
+#     Cross-Origin-Embedder-Policy = "credentialless"

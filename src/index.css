@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+/* ============================================================
+   CodeZero — design tokens (pro-IDE dark, refined)
+   No glassmorphism, no radial gradients, no neon glow, no blur.
+   Solid surfaces in elevation tiers, hairline borders, one warm
+   accent (amber) reserved for the live trace + Run.
+   ============================================================ */
+
+:root {
+  /* surfaces — solid, near-black, three elevation tiers */
+  --bg-base: #0D0D0F;
+  --bg-surface: #141417;          /* panels */
+  --bg-surface-elevated: #1C1C21; /* rows, chips, inputs */
+  --bg-surface-solid: #26262C;    /* hover / pressed */
+  --bg-inset: #0A0A0C;            /* editor / console wells */
+
+  /* text */
+  --text-primary: #E6E6E9;
+  --text-secondary: #9A9AA4;
+  --text-muted: #5E5E68;
+
+  /* accent — amber (live trace + Run only). Dodges pass/fail green/red. */
+  --accent-primary: #F5A623;
+  --accent-primary-hover: #E89610;
+  --accent-secondary: #82A7C9;    /* steel blue — identifiers / alt pointer */
+  --accent-glow: rgba(245, 166, 35, 0.22);
+  --accent-wash: rgba(245, 166, 35, 0.10);
+
+  /* borders — hairline */
+  --border-color: #26262C;
+  --border-highlight: #34343C;
+
+  /* status — green=pass, red=fail, yellow=warn (all distinct from amber) */
+  --success: #4ADE80;
+  --success-bg: rgba(74, 222, 128, 0.10);
+  --warning: #EAB308;
+  --warning-bg: rgba(234, 179, 8, 0.10);
+  --danger: #F2555A;
+  --danger-bg: rgba(242, 85, 90, 0.10);
+
+  /* fonts */
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* elevation — flat, functional (legacy var names kept for inline refs) */
+  --shadow-glass: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-neon: 0 0 0 1px rgba(245, 166, 35, 0.45);
+
+  /* motion — restrained, no overshoot */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 140ms;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* scrollbar — thin, neutral */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #2E2E35;
+  border: 3px solid var(--bg-base);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: #3C3C45; }
+
+::selection { background: var(--accent-glow); }
+
+/* ============================================================
+   Editor syntax theme — custom warm-dark, accent-safe.
+   Replaces prism-tomorrow. Deliberately uses NO amber so the
+   active-line + Run accent stay unique.
+   ============================================================ */
+.editor-area .token.comment,
+.editor-area .token.prolog,
+.editor-area .token.doctype,
+.editor-area .token.cdata { color: #6B6B72; font-style: italic; }
+
+.editor-area .token.punctuation { color: #8A8A94; }
+
+.editor-area .token.keyword,
+.editor-area .token.control,
+.editor-area .token.atrule,
+.editor-area .token.boolean,
+.editor-area .token.tag,
+.editor-area .token.selector { color: #C792D9; }            /* mauve */
+
+.editor-area .token.string,
+.editor-area .token.char,
+.editor-area .token.attr-value,
+.editor-area .token.regex { color: #9DBF8E; }                /* sage */
+
+.editor-area .token.number,
+.editor-area .token.constant,
+.editor-area .token.symbol { color: #D98E73; }               /* clay */
+
+.editor-area .token.function,
+.editor-area .token.method { color: #82A7C9; }               /* blue */
+
+.editor-area .token.class-name,
+.editor-area .token.builtin,
+.editor-area .token.namespace { color: #6FB3A8; }            /* teal */
+
+.editor-area .token.operator { color: #8A8A94; background: transparent; }
+
+.editor-area .token.variable,
+.editor-area .token.property,
+.editor-area .token.parameter { color: #C9C9D1; }
+
+.editor-area .token.attr-name { color: #82A7C9; }
+.editor-area .token.important,
+.editor-area .token.bold { font-weight: 600; }
+.editor-area .token.italic { font-style: italic; }
